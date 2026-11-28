@@ -1,0 +1,638 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- تنظیم زبان و نمایش درست حروف -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- عنوان سایت -->
+    <title>A Little Surprise | یک غافلگیری کوچک</title>
+
+    <!-- وصل کردن فایل CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- وصل کردن فایل JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- پس‌زمینه اصلی سایت -->
+    <div class="night-background"></div>
+
+    <!-- ستاره‌های پس‌زمینه -->
+    <div class="stars" id="stars"></div>
+
+    <!-- قلب‌های متحرک -->
+    <div class="floating-hearts" id="floating-hearts"></div>
+
+    <!-- محتوای اصلی -->
+    <main class="main-container">
+
+        <!-- مرحله اول: خوش‌آمدگویی -->
+        <section class="stage active" id="welcome">
+
+            <div class="welcome-content">
+
+                <span class="small-label">
+                    A little surprise for you
+                </span>
+
+                <h1>
+                    Hello, beautiful soul ✨
+                </h1>
+
+                <p class="english-text">
+                    Sometimes, the simplest moments
+                    become the most memorable ones.
+                </p>
+
+                <p class="persian-text" lang="fa" dir="rtl">
+                    گاهی ساده‌ترین لحظه‌ها،
+                    به زیباترین خاطره‌ها تبدیل می‌شوند.
+                </p>
+
+                <p class="english-text">
+                    I made something small.
+                    I hope it brings you a little smile.
+                </p>
+
+                <p class="persian-text" lang="fa" dir="rtl">
+                    یک چیز کوچک برایت ساخته‌ام.
+                    امیدوارم لبخند کوچکی روی لبانت بیاورد.
+                </p>
+
+                <button class="main-button" id="start-button">
+                    Begin the little journey
+                    <span>شروع سفر کوچک</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- مرحله دوم: ستاره‌های مخفی -->
+        <section class="stage" id="star-stage">
+
+            <div class="stage-content">
+
+                <h2>
+                    A sky full of little things ✨
+                </h2>
+
+                <p class="persian-text" lang="fa" dir="rtl">
+                    آسمان پر از چیزهای کوچک و زیباست...
+                </p>
+
+                <p class="english-text">
+                    Touch the stars and discover
+                    their little messages.
+                </p>
+
+                <p class="persian-text" lang="fa" dir="rtl">
+                    روی ستاره‌ها کلیک کن و پیام‌های کوچک‌شان را پیدا کن.
+                </p>
+
+                <!-- ستاره اول -->
+                <button class="star-button" data-message="message-one">
+                    ✦
+                </button>
+
+                <!-- ستاره دوم -->
+                <button class="star-button" data-message="message-two">
+                    ✧
+                </button>
+
+                <!-- ستاره سوم -->
+                <button class="star-button" data-message="message-three">
+                    ★
+                </button>
+
+                <!-- پیام اول -->
+                <div class="hidden-message" id="message-one">
+
+                    <p class="english-text">
+                        You deserve moments that make you smile.
+                    </p>
+
+                    <p class="persian-text" lang="fa" dir="rtl">
+                        تو سزاوار لحظه‌هایی هستی که لبخند به لبانت بیاورند.
+                    </p>
+
+                </div>
+
+                <!-- پیام دوم -->
+                <div class="hidden-message" id="message-two">
+
+                    <p class="english-text">
+                        Never forget how special the little things can be.
+                    </p>
+
+                    <p class="persian-text" lang="fa" dir="rtl">
+                        فراموش نکن که چیزهای کوچک هم می‌توانند بسیار خاص باشند.
+                    </p>
+
+                </div>
+
+                <!-- پیام سوم -->
+                <div class="hidden-message" id="message-three">
+
+                    <p class="english-text">
+                        Somewhere, someone is wishing you a beautiful day.
+                    </p>
+
+                    <p class="persian-text" lang="fa" dir="rtl">
+                        جایی، کسی آرزو دارد روز زیبایی داشته باشی.
+                    </p>
+
+                </div>
+
+                <button class="main-button next-button" id="stars-next">
+                    Continue
+                    <span>ادامه</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- مرحله سوم: شمع -->
+        <section class="stage" id="candle-stage">
+
+            <div class="stage-content">
+
+                <h2>
+                    A little light 🕯️
+                </h2>
+
+                <p class="english-text">
+                    Every little light makes the darkness
+                    a little less dark.
+                </p>
+
+                <p class="persian-text" lang="fa" dir="rtl">
+                    هر نور کوچکی، تاریکی را کمی کمتر می‌کند.
+                </p>
+
+                <!-- محل ساخت شمع با CSS -->
+                <div class="candle-container">
+
+                    <div class="flame" id="flame"></div>
+
+                    <div class="candle-body">
+
+                        <div class="candle-wick"></div>
+
+                    </div>
+
+                    <div class="candle-shadow"></div>
+
+                </div>
+
+                <button class="main-button" id="light-candle">
+                    Light the candle
+                    <span>شمع را روشن کن</span>
+                </button>
+
+                <!-- پیام بعد از روشن شدن شمع -->
+                <div class="candle-message" id="candle-message">
+
+                    <p class="english-text">
+                        May your days be filled with warmth,
+                        peace and beautiful moments.
+                    </p>
+
+                    <p class="persian-text" lang="fa" dir="rtl">
+                        امیدوارم روزهایت پر از آرامش،
+                        گرما و لحظه‌های زیبایی باشد.
+                    </p>
+
+                </div>
+
+                <button class="main-button next-button" id="candle-next">
+                    Continue
+                    <span>ادامه</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- مرحله چهارم: جعبه هدیه -->
+        <section class="stage" id="gift-stage">
+
+            <div class="stage-content">
+
+                <h2>
+                    Something waiting for you 🎁
+                </h2>
+
+                <p class="english-text">
+                    There is a little gift here.
+                    Can you open it?
+                </p>
+
+                <p class="persian-text" lang="fa" dir="rtl">
+                    یک هدیه کوچک اینجا منتظر توست.
+                    می‌توانی بازش کنی؟
+                </p>
+
+                <!-- جعبه هدیه -->
+                <div class="gift-container" id="gift-container">
+
+                    <div class="gift-box">
+
+                        <div class="gift-lid" id="gift-lid"></div>
+
+                        <div class="gift-body">
+
+                            <div class="gift-ribbon"></div>
+
+                        </div>
+
+                        <div class="gift-bow"></div>
+
+                    </div>
+
+                </div>
+
+                <button class="main-button" id="open-gift">
+                    Open the gift
+                    <span>هدیه را باز کن</span>
+                </button>
+
+                <!-- پیام داخل هدیه -->
+                <div class="gift-message" id="gift-message">
+
+                    <div class="gift-flower">
+                        🌷
+                    </div>
+
+                    <p class="english-text">
+                        A little flower for a little moment
+                        of happiness.
+                    </p>
+
+                    <p class="persian-text" lang="fa" dir="rtl">
+                        یک گل کوچک برای یک لحظه کوچک از خوشی.
+                    </p>
+
+                </div>
+
+                <button class="main-button next-button" id="gift-next">
+                    Continue
+                    <span>ادامه</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- مرحله پنجم: سؤال‌های سرگرم‌کننده -->
+        <section class="stage" id="questions-stage">
+
+            <div class="stage-content">
+
+                <h2>
+                    A few little questions 🌸
+                </h2>
+
+                <p class="english-text">
+                    Just for fun.
+                    Choose whatever you like.
+                </p>
+
+                <p class="persian-text" lang="fa" dir="rtl">
+                    فقط برای سرگرمی.
+                    هر چیزی را که دوست داری انتخاب کن.
+                </p>
+
+
+                <!-- سؤال اول -->
+                <div class="question-card">
+
+                    <h3>
+                        Sunrise or Sunset?
+                    </h3>
+
+                    <p class="persian-text" lang="fa" dir="rtl">
+                        طلوع آفتاب یا غروب؟
+                    </p>
+
+                    <div class="choice-buttons">
+
+                        <button class="choice-button" data-choice="sunrise">
+                            🌅 Sunrise
+                            <span>طلوع</span>
+                        </button>
+
+                        <button class="choice-button" data-choice="sunset">
+                            🌇 Sunset
+                            <span>غروب</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- سؤال دوم -->
+                <div class="question-card">
+
+                    <h3>
+                        If you could visit anywhere,
+                        where would you go?
+                    </h3>
+
+                    <p class="persian-text" lang="fa" dir="rtl">
+                        اگر می‌توانستی به هر جایی سفر کنی،
+                        کجا می‌رفتی؟
+                    </p>
+
+                    <input
+                        type="text"
+                        id="dream-place"
+                        placeholder="Your dream destination..."
+                    >
+
+                </div>
+
+
+                <!-- سؤال سوم -->
+                <div class="question-card">
+
+                    <h3>
+                        What makes you smile?
+                    </h3>
+
+                    <p class="persian-text" lang="fa" dir="rtl">
+                        چه چیزی باعث لبخندت می‌شود؟
+                    </p>
+
+                    <input
+                        type="text"
+                        id="smile-answer"
+                        placeholder="Something that makes you happy..."
+                    >
+
+                </div>
+
+
+                <button class="main-button" id="questions-next">
+                    One last little thing
+                    <span>یک چیز کوچک دیگر</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- مرحله ششم: پاکت نامه -->
+        <section class="stage" id="envelope-stage">
+
+            <div class="stage-content">
+
+                <h2>
+                    A letter for you 💌
+                </h2>
+
+                <p class="english-text">
+                    There is something inside this envelope.
+                </p>
+
+                <p class="persian-text" lang="fa" dir="rtl">
+                    چیزی داخل این پاکت هست...
+                </p>
+
+                <!-- پاکت نامه -->
+                <div class="envelope-container" id="envelope">
+
+                    <div class="envelope">
+
+                        <div class="envelope-back"></div>
+
+                        <div class="letter-paper">
+
+                            <p>
+                                A little message...
+                            </p>
+
+                        </div>
+
+                        <div class="envelope-flap"></div>
+
+                        <div class="envelope-front"></div>
+
+                        <div class="envelope-heart">
+                            ♥️
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button class="main-button" id="open-letter">
+                    Open the letter
+                    <span>نامه را باز کن</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- مرحله هفتم: پیام اصلی -->
+        <section class="stage" id="letter-stage">
+
+            <div class="letter-content">
+
+                <div class="letter-decoration">
+                    ✨
+                </div>
+
+                <h2>
+                    Something from the heart
+                </h2>
+
+                <p class="persian-text" lang="fa" dir="rtl">
+                    چیزی از قلب...
+                </p>
+
+
+                <div class="main-letter">
+
+                    <p class="english-text">
+                        There is something I wanted
+                        to tell you for a while...
+                    </p>
+
+                    <p class="persian-text" lang="fa" dir="rtl">
+                        مدتی بود که می‌خواستم
+                        چیزی را به تو بگویم...
+                    </p>
+
+
+                    <p class="english-text">
+                        Sometimes, a person comes into your life
+                        without making any noise, but somehow
+                        makes ordinary days feel a little more special.
+                    </p>
+
+                    <p class="persian-text" lang="fa" dir="rtl">
+                        گاهی یک نفر بدون هیچ سروصدایی وارد زندگی آدم می‌شود،
+                        اما به‌گونه‌ای روزهای معمولی را کمی خاص‌تر می‌سازد.
+                    </p>
+
+
+                    <p class="english-text">
+                        I think you're a lovely person,
+                        and somewhere along the way,
+                        I started to like you.
+                    </p>
+
+                    <p class="persian-text" lang="fa" dir="rtl">
+                        به نظرم تو آدم دوست‌داشتنی‌ای هستی
+                        و در طول این مدت،
+                        کم‌کم به تو علاقه پیدا کردم.
+                    </p>
+
+
+                    <p class="english-text">
+                        I didn't make this to expect anything from you.
+                        I just wanted to express something honestly,
+                        in a way that felt a little different.
+                    </p>
+
+                    <p class="persian-text" lang="fa" dir="rtl">
+                        این را نساختم که از تو توقعی داشته باشم.
+                        فقط خواستم احساسم را صادقانه،
+                        به شکلی کمی متفاوت بیان کنم.
+                    </p>
+
+
+                    <p class="english-text">
+                        Whatever your answer may be,
+                        I hope this little surprise
+                        made you smile.
+                    </p>
+
+                    <p class="persian-text" lang="fa" dir="rtl">
+                        هر جوابی که داشته باشی،
+                        امیدوارم این غافلگیری کوچک
+                        باعث لبخندت شده باشد.
+                    </p>
+
+                </div>
+
+
+                <button class="main-button" id="letter-next">
+                    Continue
+                    <span>ادامه</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- مرحله هشتم: پاسخ اختیاری -->
+        <section class="stage" id="reply-stage">
+
+            <div class="stage-content">
+
+                <h2>
+                    If you want to say something...
+                </h2>
+
+                <p class="persian-text" lang="fa" dir="rtl">
+                    اگر دوست داشتی چیزی بگویی...
+                </p>
+
+                <p class="english-text">
+                    You can leave a little message here.
+                    There is no pressure at all.
+                </p>
+
+                <p class="persian-text" lang="fa" dir="rtl">
+                    اگر خواستی می‌توانی یک پیام کوچک اینجا بنویسی.
+                    هیچ فشاری نیست.
+                </p>
+
+                <!-- محل نوشتن پاسخ -->
+                <textarea
+                    id="reply-message"
+                    placeholder="Write something here... / چیزی بنویس..."
+                    rows="5"
+                ></textarea>
+
+                <button class="main-button" id="reply-button">
+                    Finish the journey
+                    <span>پایان سفر</span>
+                </button>
+
+                <p class="small-note" id="reply-note">
+
+                    This message box is just for this page.
+                    It does not send messages automatically.
+
+                    <span lang="fa" dir="rtl">
+                        این بخش فقط در همین صفحه است
+                        و پیام را خودکار ارسال نمی‌کند.
+                    </span>
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- مرحله نهم: پایان -->
+        <section class="stage" id="final-stage">
+
+            <div class="final-content">
+
+                <div class="moon">
+                    🌙
+                </div>
+
+                <h2>
+                    That's the end of this little journey.
+                </h2>
+
+                <p class="persian-text" lang="fa" dir="rtl">
+                    این هم پایان این سفر کوچک...
+                </p>
+
+                <p class="english-text">
+                    Thank you for taking a moment
+                    to explore something I made.
+                </p>
+
+                <p class="persian-text" lang="fa" dir="rtl">
+                    ممنون که چند لحظه وقت گذاشتی
+                    و چیزی را که ساخته بودم دیدی.
+                </p>
+
+                <p class="final-message">
+                    Have a beautiful day ✨
+                </p>
+
+                <p class="persian-text" lang="fa" dir="rtl">
+                    روز زیبایی داشته باشی. 🌷
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

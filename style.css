@@ -1,0 +1,1184 @@
+/* A quiet night, wrapped in purple dreams. */
+/* شبی آرام، پیچیده در رؤیاهای بنفش. */
+
+:root {
+    --night: #080612;
+    --deep-purple: #17102b;
+    --purple: #9b72d0;
+    --light-purple: #d8baff;
+    --pink: #f5b9d5;
+    --white: #fff7ff;
+    --soft-white: rgba(255, 247, 255, 0.75);
+}
+
+/* Let every element follow the same gentle rules. */
+/* بگذار هر عنصر از یک قانون آرام و یکسان پیروی کند. */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* The page begins beneath a quiet sky. */
+/* صفحه، زیر آسمانی آرام آغاز می‌شود. */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* A night that feels soft, not cold. */
+/* شبی که آرام است، نه سرد. */
+
+body {
+    min-height: 100vh;
+    background: var(--night);
+    color: var(--white);
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    overflow-x: hidden;
+}
+
+/* The night stretches beyond the edges. */
+/* شب تا آن سوی مرزهای صفحه گسترده می‌شود. */
+
+.night-background {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(91, 48, 142, 0.35),
+            transparent 40%
+        ),
+
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(56, 43, 123, 0.25),
+            transparent 40%
+        ),
+
+        linear-gradient(
+            180deg,
+            #080612,
+            #120b24,
+            #080612
+        );
+}
+
+/* Tiny stars remember how to shine. */
+/* ستاره‌های کوچک، راه درخشیدن را به یاد دارند. */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* Hearts drift like gentle thoughts. */
+/* قلب‌ها، مانند فکرهای آرام، شناور می‌شوند. */
+
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* The journey stays in the middle of the night. */
+/* سفر، در میانه شب باقی می‌ماند. */
+
+.main-container {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Each stage is a different little memory. */
+/* هر مرحله، خاطره کوچکی متفاوت است. */
+
+.stage {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+
+    padding: 40px 20px;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+/* Only the moment we are in becomes visible. */
+/* تنها لحظه‌ای که در آن هستیم، آشکار می‌شود. */
+
+.stage.active {
+    display: flex;
+    animation: stageAppear 1s ease forwards;
+}
+
+/* A moment arrives without rushing. */
+/* یک لحظه، بدون عجله از راه می‌رسد. */
+
+@keyframes stageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Keep the words inside a comfortable space. */
+/* واژه‌ها را در فضایی راحت نگه دار. */
+
+.welcome-content,
+.stage-content,
+.letter-content,
+.final-content {
+    width: 100%;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* A small greeting before the story begins. */
+/* سلام کوچکی، پیش از آغاز داستان. */
+
+.small-label {
+    display: inline-block;
+
+    color: var(--light-purple);
+
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    font-size: 12px;
+
+    margin-bottom: 25px;
+}
+
+/* Titles shine softly in the darkness. */
+/* عنوان‌ها، در تاریکی به آرامی می‌درخشند. */
+
+h1,
+h2 {
+    color: var(--white);
+
+    font-weight: 400;
+    line-height: 1.5;
+
+    text-shadow:
+        0 0 15px rgba(191, 143, 255, 0.25);
+}
+
+/* The first title feels like a quiet greeting. */
+/* نخستین عنوان، مانند سلامی آرام است. */
+
+h1 {
+    font-size: clamp(32px, 6vw, 55px);
+    margin-bottom: 25px;
+}
+
+/* Every next chapter has its own title. */
+/* هر فصل بعدی، عنوان خودش را دارد. */
+
+h2 {
+    font-size: clamp(25px, 4vw, 38px);
+    margin-bottom: 20px;
+}
+
+/* The English words follow the left side of the page. */
+/* واژه‌های انگلیسی، از سمت چپ صفحه پیروی می‌کنند. */
+
+.english-text {
+    direction: ltr;
+    text-align: center;
+
+    color: var(--soft-white);
+
+    font-size: 16px;
+    line-height: 1.9;
+
+    margin: 12px auto;
+}
+
+/* Persian words rest beneath their English companions. */
+/* واژه‌های فارسی، زیر همراهان انگلیسی خود آرام می‌گیرند. */
+
+.persian-text {
+    direction: rtl;
+    text-align: center;
+
+    color: #e5c9ff;
+
+    font-size: 16px;
+    line-height: 2;
+
+    margin: 10px auto 22px;
+}
+
+/* Buttons invite, never demand. */
+/* دکمه‌ها دعوت می‌کنند، نه اجبار. */
+
+.main-button {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    min-width: 210px;
+
+    padding: 15px 25px;
+
+    margin-top: 25px;
+
+    border: 1px solid rgba(216, 186, 255, 0.5);
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #7951a8,
+        #49306d
+    );
+
+    color: white;
+
+    font-size: 16px;
+    font-family: inherit;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 20px rgba(155, 114, 208, 0.15);
+
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s,
+        background 0.3s;
+}
+
+/* The Persian line makes the invitation clearer. */
+/* خط فارسی، دعوت را روشن‌تر می‌سازد. */
+
+.main-button span {
+    font-size: 13px;
+    color: #ead9ff;
+}
+
+/* A gentle glow follows every button. */
+/* نوری ملایم، هر دکمه را همراهی می‌کند. */
+
+.main-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 25px rgba(190, 143, 255, 0.35);
+
+    background: linear-gradient(
+        135deg,
+        #9267c5,
+        #63418b
+    );
+}
+
+/* Buttons are easy to touch on small screens. */
+/* دکمه‌ها در صفحه‌های کوچک، آسان لمس می‌شوند. */
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Hidden messages wait for the stars. */
+/* پیام‌های مخفی، منتظر ستاره‌ها می‌مانند. */
+
+.hidden-message {
+    display: none;
+
+    width: 100%;
+    max-width: 450px;
+
+    margin: 25px auto;
+
+    padding: 20px;
+
+    border: 1px solid rgba(216, 186, 255, 0.2);
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    animation: messageAppear 0.8s ease;
+}
+
+/* A message appears like a soft breath. */
+/* یک پیام، مانند نفسی آرام ظاهر می‌شود. */
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Stars are small pieces of magic. */
+/* ستاره‌ها، تکه‌های کوچک جادو هستند. */
+
+.star-button {
+    display: inline-block;
+
+    border: none;
+    background: transparent;
+
+    color: #f7dcff;
+
+    font-size: 45px;
+
+    margin: 20px;
+
+    cursor: pointer;
+
+    text-shadow:
+        0 0 10px #c59bff,
+        0 0 25px #a879e8;
+
+    transition:
+        transform 0.3s,
+        color 0.3s;
+}
+
+/* Stars grow when someone reaches for them. */
+/* ستاره‌ها، هنگام لمس شدن بزرگ‌تر می‌شوند. */
+
+.star-button:hover {
+    transform: scale(1.3) rotate(10deg);
+    color: white;
+}
+
+/* Stars gently change their brightness. */
+/* ستاره‌ها، روشنایی خود را آرام تغییر می‌دهند. */
+
+@keyframes starTwinkle {
+    0%, 100% {
+        opacity: 0.65;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* The next chapter waits quietly. */
+/* فصل بعدی، آرام منتظر می‌ماند. */
+
+.next-button {
+    display: none;
+}
+
+/* A candle holds a tiny sunrise. */
+/* شمع، طلوع کوچکی را در خود نگه می‌دارد. */
+
+.candle-container {
+    position: relative;
+
+    width: 160px;
+    height: 230px;
+
+    margin: 45px auto 25px;
+}
+
+/* The flame is hidden until it is invited. */
+/* شعله، تا دعوت نشود پنهان می‌ماند. */
+
+.flame {
+    position: absolute;
+
+    top: 10px;
+    left: 50%;
+
+    width: 24px;
+    height: 42px;
+
+    transform: translateX(-50%);
+
+    background: radial-gradient(
+        ellipse at center,
+        #fff8c8 0%,
+        #ffd56b 35%,
+        #ff8c43 65%,
+        transparent 100%
+    );
+
+    border-radius: 50% 50% 50% 50%;
+
+    opacity: 0;
+
+    filter: blur(1px);
+
+    transition: opacity 1s;
+}
+
+/* A little fire dances without making a sound. */
+/* آتشی کوچک، بی‌صدا می‌رقصد. */
+
+.flame.lit {
+    opacity: 1;
+
+    animation: flameDance 0.8s infinite alternate;
+}
+
+/* The flame moves as if breathing. */
+/* شعله، مانند نفس کشیدن حرکت می‌کند. */
+
+@keyframes flameDance {
+    0% {
+        transform: translateX(-50%) scale(1);
+    }
+
+    100% {
+        transform: translateX(-50%) scale(1.12, 0.9);
+    }
+}
+
+/* The candle stands beneath the light. */
+/* شمع، زیر نور خود ایستاده است. */
+
+.candle-body {
+    position: absolute;
+
+    left: 50%;
+    bottom: 30px;
+
+    transform: translateX(-50%);
+
+    width: 55px;
+    height: 145px;
+
+    border-radius: 10px 10px 5px 5px;
+
+    background: linear-gradient(
+        90deg,
+        #b78cce,
+        #f4d5ff,
+        #c79be0
+    );
+
+    box-shadow:
+        0 0 30px rgba(235, 179, 255, 0.1);
+}
+
+/* A small wick remembers the flame. */
+/* فتیله کوچک، شعله را به یاد دارد. */
+
+.candle-wick {
+    position: absolute;
+
+    top: -8px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 5px;
+    height: 12px;
+
+    border-radius: 5px;
+
+    background: #38213d;
+}
+
+/* A shadow rests beneath the candle. */
+/* سایه‌ای، زیر شمع آرام می‌گیرد. */
+
+.candle-shadow {
+    position: absolute;
+
+    bottom: 20px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 110px;
+    height: 20px;
+
+    background: rgba(0, 0, 0, 0.35);
+
+    filter: blur(12px);
+}
+
+/* The candle's message begins in silence. */
+/* پیام شمع، در سکوت آغاز می‌شود. */
+
+.candle-message {
+    display: none;
+
+    margin: 25px auto;
+
+    animation: messageAppear 1s ease;
+}
+
+/* The candle shares its light. */
+/* شمع، نور خود را شریک می‌شود. */
+
+.candle-container.glowing {
+    filter: drop-shadow(
+        0 0 30px rgba(255, 203, 120, 0.5)
+    );
+}
+
+/* A gift can hide a little happiness. */
+/* یک هدیه می‌تواند خوشی کوچکی را پنهان کند. */
+
+.gift-container {
+    width: 220px;
+    height: 230px;
+
+    margin: 40px auto;
+
+    position: relative;
+}
+
+/* The gift rests before it opens. */
+/* هدیه، پیش از باز شدن آرام می‌گیرد. */
+
+.gift-box {
+    position: relative;
+
+    width: 170px;
+    height: 150px;
+
+    margin: auto;
+
+    top: 50px;
+}
+
+/* The gift body holds the surprise. */
+/* بدنه هدیه، غافلگیری را نگه می‌دارد. */
+
+.gift-body {
+    position: absolute;
+
+    bottom: 0;
+
+    width: 170px;
+    height: 110px;
+
+    border-radius: 5px;
+
+    background: linear-gradient(
+        135deg,
+        #d56da5,
+        #a33d7c
+    );
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* A ribbon crosses the gift. */
+/* روبانی، از روی هدیه می‌گذرد. */
+
+.gift-ribbon {
+    position: absolute;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 25px;
+    height: 100%;
+
+    background: #f8d69b;
+}
+
+/* The lid waits to fly away. */
+/* درِ جعبه، منتظر باز شدن است. */
+
+.gift-lid {
+    position: absolute;
+
+    top: 0;
+
+    width: 180px;
+    height: 35px;
+
+    left: -5px;
+
+    border-radius: 5px;
+
+    background: linear-gradient(
+        135deg,
+        #ed91c1,
+        #b64f8c
+    );
+
+    z-index: 3;
+
+    transition:
+        transform 0.8s ease,
+        top 0.8s ease;
+}
+
+/* The bow is the gift's little smile. */
+/* پاپیون، لبخند کوچک هدیه است. */
+
+.gift-bow {
+    position: absolute;
+
+    top: -22px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 55px;
+    height: 30px;
+
+    z-index: 4;
+}
+
+/* Two loops make a soft ribbon bow. */
+/* دو حلقه، پاپیونی نرم می‌سازند. */
+
+.gift-bow::before,
+.gift-bow::after {
+    content: "";
+
+    position: absolute;
+
+    width: 28px;
+    height: 25px;
+
+    border: 5px solid #f8d69b;
+
+    border-radius: 50% 50% 0 50%;
+}
+
+/* The first loop. */
+/* حلقه نخست. */
+
+.gift-bow::before {
+    left: 0;
+    transform: rotate(-20deg);
+}
+
+/* The second loop. */
+/* حلقه دوم. */
+
+.gift-bow::after {
+    right: 0;
+    transform: rotate(20deg);
+}
+
+/* The lid opens toward the sky. */
+/* درِ جعبه، رو به آسمان باز می‌شود. */
+
+.gift-container.open .gift-lid {
+    top: -50px;
+    transform: rotate(-25deg);
+}
+
+/* The gift reveals its little flower. */
+/* هدیه، گل کوچک خود را آشکار می‌کند. */
+
+.gift-message {
+    display: none;
+
+    margin: 30px auto;
+
+    animation: messageAppear 1s ease;
+}
+
+/* A flower needs no words to be beautiful. */
+/* گل، برای زیبا بودن به واژه نیاز ندارد. */
+
+.gift-flower {
+    font-size: 65px;
+
+    margin: 20px;
+
+    animation: flowerFloat 3s infinite ease-in-out;
+}
+
+/* The flower floats in a peaceful dream. */
+/* گل، در رؤیایی آرام شناور می‌شود. */
+
+@keyframes flowerFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* Questions are little windows into dreams. */
+/* سؤال‌ها، پنجره‌های کوچکی رو به رؤیاها هستند. */
+
+.question-card {
+    width: 100%;
+
+    margin: 25px auto;
+
+    padding: 25px 20px;
+
+    border: 1px solid rgba(216, 186, 255, 0.2);
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    backdrop-filter: blur(5px);
+}
+
+/* Each question has a soft voice. */
+/* هر سؤال، صدایی نرم دارد. */
+
+.question-card h3 {
+    color: var(--white);
+
+    font-weight: 400;
+
+    font-size: 20px;
+
+    line-height: 1.8;
+
+    margin-bottom: 10px;
+}
+
+/* Choices are simple and lovely. */
+/* انتخاب‌ها، ساده و دوست‌داشتنی‌اند. */
+
+.choice-buttons {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 20px;
+}
+
+/* A choice feels like a little door. */
+/* هر انتخاب، مانند دری کوچک است. */
+
+.choice-button {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    justify-content: center;
+    align-items: center;
+
+    min-width: 130px;
+
+    padding: 15px;
+
+    border: 1px solid rgba(216, 186, 255, 0.3);
+
+    border-radius: 15px;
+
+    background: rgba(128, 82, 170, 0.15);
+
+    color: var(--white);
+
+    font-size: 16px;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+/* The choice becomes brighter when touched. */
+/* انتخاب، هنگام لمس روشن‌تر می‌شود. */
+
+.choice-button:hover,
+.choice-button.selected {
+    background: rgba(174, 128, 222, 0.3);
+
+    border-color: var(--light-purple);
+
+    transform: translateY(-3px);
+}
+
+/* Persian meanings stay close to each choice. */
+/* معناهای فارسی، نزدیک هر انتخاب باقی می‌مانند. */
+
+.choice-button span {
+    color: var(--light-purple);
+
+    font-size: 13px;
+}
+
+/* Text boxes hold little dreams. */
+/* کادرهای متن، رؤیاهای کوچک را نگه می‌دارند. */
+
+input,
+textarea {
+    display: block;
+
+    width: 100%;
+
+    margin: 20px auto;
+
+    padding: 15px;
+
+    border: 1px solid rgba(216, 186, 255, 0.3);
+
+    border-radius: 15px;
+
+    outline: none;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 16px;
+
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+/* A thought becomes clear when written. */
+/* یک فکر، هنگام نوشتن روشن‌تر می‌شود. */
+
+input:focus,
+textarea:focus {
+    border-color: var(--light-purple);
+
+    box-shadow:
+        0 0 15px rgba(174, 128, 222, 0.15);
+}
+
+/* The placeholder whispers softly. */
+/* متن راهنما، آرام نجوا می‌کند. */
+
+input::placeholder,
+textarea::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+/* The letter arrives with a gentle glow. */
+/* نامه، با نوری ملایم از راه می‌رسد. */
+
+.envelope-container {
+    width: 280px;
+    height: 220px;
+
+    margin: 45px auto;
+
+    perspective: 1000px;
+}
+
+/* The envelope keeps a secret inside. */
+/* پاکت، رازی را درون خود نگه می‌دارد. */
+
+.envelope {
+    position: relative;
+
+    width: 250px;
+    height: 160px;
+
+    margin: auto;
+
+    top: 30px;
+}
+
+/* The envelope's back is quiet and warm. */
+/* پشت پاکت، آرام و گرم است. */
+
+.envelope-back {
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 5px;
+
+    background: #b77bbd;
+}
+
+/* The letter waits inside the envelope. */
+/* نامه، داخل پاکت منتظر می‌ماند. */
+
+.letter-paper {
+    position: absolute;
+
+    width: 220px;
+    height: 130px;
+
+    left: 15px;
+    bottom: 10px;
+
+    padding: 20px;
+
+    background: #fff4e9;
+
+    color: #70496f;
+
+    border-radius: 5px;
+
+    z-index: 1;
+
+    transition:
+        transform 1s ease,
+        height 1s ease;
+}
+
+/* The envelope opens its heart. */
+/* پاکت، قلب خود را باز می‌کند. */
+
+.envelope-flap {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left: 125px solid transparent;
+    border-right: 125px solid transparent;
+
+    border-top: 95px solid #e4a9d8;
+
+    transform-origin: top;
+
+    z-index: 3;
+
+    transition: transform 0.8s;
+}
+
+/* The front protects the letter. */
+/* روی پاکت، از نامه محافظت می‌کند. */
+
+.envelope-front {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 2;
+
+    background: #ce91ce;
+
+    clip-path: polygon(
+        0 0,
+        50% 55%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+/* A tiny heart sits in the middle. */
+/* قلبی کوچک، در میانه می‌نشیند. */
+
+.envelope-heart {
+    position: absolute;
+
+    top: 65px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 4;
+
+    color: #8c367a;
+
+    font-size: 30px;
+
+    transition: opacity 0.5s;
+}
+
+/* The envelope opens its flap. */
+/* پاکت، درِ خود را باز می‌کند. */
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+/* The letter rises from its secret place. */
+/* نامه، از جای مخفی خود بالا می‌آید. */
+
+.envelope.open .letter-paper {
+    transform: translateY(-100px);
+    height: 220px;
+}
+
+/* The little heart disappears into the moment. */
+/* قلب کوچک، در لحظه ناپدید می‌شود. */
+
+.envelope.open .envelope-heart {
+    opacity: 0;
+}
+
+/* The main letter has room to breathe. */
+/* نامه اصلی، فضای نفس کشیدن دارد. */
+
+.main-letter {
+    width: 100%;
+
+    margin: 30px auto;
+
+    padding: 30px 25px;
+
+    border: 1px solid rgba(216, 186, 255, 0.2);
+
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    box-shadow:
+        0 0 30px rgba(123, 78, 171, 0.08);
+}
+
+/* Each sentence arrives at its own pace. */
+/* هر جمله، با سرعت خودش از راه می‌رسد. */
+
+.main-letter p {
+    margin-bottom: 25px;
+}
+
+/* The last words stay gentle. */
+/* آخرین واژه‌ها، نرم و آرام می‌مانند. */
+
+.main-letter p:last-child {
+    margin-bottom: 0;
+}
+
+/* A little decoration above the letter. */
+/* تزئینی کوچک، بالای نامه. */
+
+.letter-decoration {
+    color: var(--light-purple);
+
+    font-size: 40px;
+
+    margin-bottom: 15px;
+
+    animation: starTwinkle 3s infinite ease-in-out;
+}
+
+/* The optional reply has no pressure. */
+/* پاسخ اختیاری، هیچ فشاری ندارد. */
+
+.small-note {
+    color: rgba(255, 255, 255, 0.5);
+
+    font-size: 12px;
+
+    line-height: 2;
+
+    margin: 20px auto;
+}
+
+/* The final moon watches over the night. */
+/* ماه پایانی، مراقب شب است. */
+
+.moon {
+    font-size: 85px;
+
+    margin-bottom: 25px;
+
+    animation: moonFloat 5s infinite ease-in-out;
+}
+
+/* The moon floats through a quiet sky. */
+/* ماه، در آسمانی آرام شناور می‌شود. */
+
+@keyframes moonFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* The final words leave a soft memory. */
+/* واژه‌های پایانی، خاطره‌ای نرم به جا می‌گذارند. */
+
+.final-message {
+    color: var(--pink);
+
+    font-size: 22px;
+
+    margin: 30px auto;
+
+    text-shadow:
+        0 0 15px rgba(245, 185, 213, 0.2);
+}
+
+/* The final page glows with peace. */
+/* صفحه پایانی، با آرامش می‌درخشد. */
+
+#final-stage {
+    background:
+        radial-gradient(
+            circle,
+            rgba(99, 61, 145, 0.15),
+            transparent 65%
+        );
+}
+
+/* A smaller screen deserves the same beauty. */
+/* صفحه کوچک نیز سزاوار همان زیبایی است. */
+
+@media (max-width: 600px) {
+
+    /* The night becomes closer on a phone. */
+    /* شب، در تلفن نزدیک‌تر می‌شود. */
+
+    .stage {
+        padding: 30px 18px;
+    }
+
+    /* Titles fit the smaller sky. */
+    /* عنوان‌ها، با آسمان کوچک‌تر هماهنگ می‌شوند. */
+
+    h1 {
+        font-size: 34px;
+    }
+
+    h2 {
+        font-size: 27px;
+    }
+
+    /* The words remain easy to read. */
+    /* واژه‌ها، همچنان آسان خوانده می‌شوند. */
+
+    .english-text {
+        font-size: 15px;
+    }
+
+    .persian-text {
+        font-size: 15px;
+        line-height: 2.1;
+    }
+
+    /* Buttons become easier to touch. */
+    /* لمس دکمه‌ها، آسان‌تر می‌شود. */
+
+    .main-button {
+        width: 100%;
+        max-wid
